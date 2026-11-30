@@ -1,0 +1,32 @@
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+}
+
+.logo span{
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.logo span:nth-child(even){
+    transform: translateY(-10px);
+}
+
+.nav-links{
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a{
+    text-decoration: none;
+    font-size: 20px;
+    color: #272a42;
+}
+
+.nav-links a.active{
+    font-weight: bold;
+}

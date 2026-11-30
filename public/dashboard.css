@@ -188,6 +188,19 @@ body.dashboard-page{
     margin-top: 8px;
 }
 
+.delete-btn{
+    background: #19396f;
+    color: #cbdcf5;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.delete-btn:hover{
+    background: #4d74b7;
+}
+
 @media(max-width: 650px){
     .sidebar{
         min-width: auto;

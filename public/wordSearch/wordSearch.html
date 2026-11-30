@@ -1,106 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Word Search</title>
-    <link rel="stylesheet" href="wordSearch.css">
+    <link rel="stylesheet" href="wordSearch.css" />
     <script type="module" src="wordSearchMain.js"></script>
-</head>
-<body>
-    <div class="logo">
-            <span>Z</span>
-            <span>I</span>
-            <span>G</span>
-            <span>Z</span>
-            <span>A</span>
-            <span>G</span>
-        </div>
+    <script src="/scripts/auth.js" defer></script>
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="logo">
+        <span>Z</span>
+        <span>I</span>
+        <span>G</span>
+        <span>Z</span>
+        <span>A</span>
+        <span>G</span>
+      </div>
 
-        <div class="nav-links">
-            <a href="/dashboard.html">Dashboard</a>
-            <a href="#" class="active">WordSearch</a>
-            <a href="/mindMap.MM.html">MindMap</a>
-            <a href="#">Flashcards</a>
-        </div>
+      <div class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="#" class="active">WordSearch</a>
+        <a href="/mindMap/MM.html">MindMap</a>
+        <a href="/flashcards/flashcards.html">Flashcards</a>
+      </div>
+
+      <div class="user-section">
+        <button id="logoutBtn" type="button">Log out</button>
+      </div>
+    </div>
 
     <header>
-        <h1>Study Word Search</h1>
+      <h1>Study Word Search</h1>
     </header>
 
+    <section class="search-header">
+      <input
+        type="text"
+        id="wordSearchTitle"
+        placeholder="Untitled Word Search"
+      />
+
+      <span class="save-status" id="saveStatus"> Not saved </span>
+      <button id="saveWordSearchBtn" hidden>Save Word Search</button>
+    </section>
+
     <main>
-        <div class="noteSection">
-            <h2>Enter your notes</h2>
+      <div class="noteSection">
+        <h2>Enter your notes</h2>
 
-            <textarea
-                id="notesInput"
-                placeholder="Paste or type your notes here..."
-            ></textarea>
+        <textarea
+          id="notesInput"
+          placeholder="Paste or type your notes here..."
+        ></textarea>
 
-            <div class="settings">
-                <label for="wordCount">Number of words:</label>
-                <select id="wordCount">
-                    <option value="5">5</option>
-                    <option value="8">8</option>
-                    <option value="10" selected>10</option>
-                    <option value="15">15</option>
-                    <option value="20">20</option>
-                </select>
-            </div>
-
-            <button id="generateBtn">Generate Word Search</button>
-
-            <div id="generationError" class="error"></div>
+        <div class="settings">
+          <label for="wordCount">Number of words:</label>
+          <select id="wordCount">
+            <option value="5">5</option>
+            <option value="8">8</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
         </div>
 
-        <div id="gameArea">
-            <div class="section">
-                <h2>Find the words</h2>
-                <p>Click and drag across a word to select it.</p>
+        <button id="generateBtn">Generate Word Search</button>
 
-                <div class="game-container">
-                    <div id="gridWrap">
-                        <div id="wordGrid"></div>
-                        <div id="linesLayer"></div>
-                    </div>
-                    <div class="word-list">
-                        <h2>Words to be found</h2>
-                        <div id="wordList"></div>
-                    </div>
-                </div>
-            </div>
+        <div id="generationError" class="error"></div>
+      </div>
 
-            <div class="sectionReview" hidden>
-                <h2>Review your definitions</h2>
-                <div id="reviewArea"></div>
+      <div id="gameArea">
+        <div class="section">
+          <h2>Find the words</h2>
+          <p>Click and drag across a word to select it.</p>
+
+          <div class="game-container">
+            <div id="gridWrap">
+              <div id="wordGrid"></div>
+              <div id="linesLayer"></div>
             </div>
+            <div class="word-list">
+              <h2>Words to be found</h2>
+              <div id="wordList"></div>
+            </div>
+          </div>
         </div>
+
+        <div class="sectionReview" hidden>
+          <h2>Review your definitions</h2>
+          <div id="reviewArea"></div>
+        </div>
+      </div>
     </main>
 
     <div id="definitionModal" class="modal">
-        <div class="modal-content">
-            <h2>🎉Word Found!🎉</h2>
+      <div class="modal-content">
+        <h2>🎉Word Found!🎉</h2>
 
-            <p>Define: 
-                <strong id="foundWord"></strong>
-            </p>
+        <p>
+          Define:
+          <strong id="foundWord"></strong>
+        </p>
 
-            <textarea id="definitionInput" placeholder="Type your definition here..."></textarea>
+        <textarea
+          id="definitionInput"
+          placeholder="Type your definition here..."
+        ></textarea>
 
-            <div id="definitionError" class="error"></div>
+        <div id="definitionError" class="error"></div>
 
-            <button id="submitDefinitionBtn"> Submit Definition</button>
-        </div>
+        <button id="submitDefinitionBtn">Submit Definition</button>
+      </div>
     </div>
 
     <div id="completionModal" class="modal">
-        <div class="modal-content">
-            <h2>🎉 You found all the words 🎉</h2>
-            <p>Great job! You're ready to review all your definitions.</p>
+      <div class="modal-content">
+        <h2>🎉 You found all the words 🎉</h2>
+        <p>Great job! You're ready to review all your definitions.</p>
 
-            <button id="continueReviewBtn">Continue to Review</button>
-        </div>
+        <button id="continueReviewBtn">Continue to Review</button>
+      </div>
     </div>
-
-</body>
+  </body>
 </html>

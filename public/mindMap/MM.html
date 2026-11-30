@@ -1,88 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZigZagMindMap</title>
-    <link rel="stylesheet" href="MM.css">
-</head>
+    <link rel="stylesheet" href="MM.css" />
+    <script src="/scripts/auth.js" defer></script>
+    <script src="MM.js" defer></script>
+  </head>
 
-<body>
+  <body>
     <nav class="navbar">
-        <div class="logo">
-            <span>Z</span>
-            <span>I</span>
-            <span>G</span>
-            <span>Z</span>
-            <span>A</span>
-            <span>G</span>
-        </div>
+      <div class="logo">
+        <span>Z</span>
+        <span>I</span>
+        <span>G</span>
+        <span>Z</span>
+        <span>A</span>
+        <span>G</span>
+      </div>
 
-        <div class="nav-links">
-            <a href="/dashboard.html">Dashboard</a>
-            <a href="/wordSearch/wordSearch.html">WordSearch</a>
-            <a href="#" class="active">MindMap</a>
-            <a href="#">Flashcards</a>
-        </div>
+      <div class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/wordSearch/wordSearch.html">WordSearch</a>
+        <a href="#" class="active">MindMap</a>
+        <a href="/flashcards/flashcards.html">Flashcards</a>
+      </div>
 
-        <div class="user-section">
-            <span>My Account</span>  
-            <button id="logoutBtn" type="button">Log out</button>
-        </div>
+      <div class="user-section">
+        <button id="logoutBtn" type="button">Log out</button>
+      </div>
     </nav>
 
     <main class="main-container">
-        <header class="page-header">
-            <div>
-                <h1>Mind Map</h1>
-                <p>Organize your thoughts and connect your ideas</p>
-            </div>
+      <header class="page-header">
+        <div>
+          <h1>Study Mind Map</h1>
+          <p>Organize your thoughts and connect your ideas</p>
+        </div>
 
-            <button class="new-map-btn" id="newMapBtn">+ New Mind Map</button>
-        </header>
+        <button class="new-map-btn" id="newMapBtn">+ New Mind Map</button>
+      </header>
 
-        <section class="map-header">
-            <input
-                type="text"
-                id="mapTitle"
-                placeholder="Untitled Mind Map"
-            >
+      <section class="map-header">
+        <input type="text" id="mapTitle" placeholder="Untitled Mind Map" />
 
-            <span class="save-status" id="saveStatus">
-                Not saved
-            </span>
-        </section>
+        <span class="save-status" id="saveStatus"> Not saved </span>
+      </section>
 
-        <section class="toolbar">
-            <div class="toolbar-group">
-                <button id="addBranchBtn">+ Add Branch</button>
-                <button id="addSubtopicBtn">+ Add Subtopic</button>
-            </div>
+      <section class="toolbar">
+        <div class="toolbar-group">
+          <button id="addBranchBtn">+ Add Branch</button>
+          <button id="addSubtopicBtn">+ Add Subtopic</button>
+        </div>
 
-            <div class="toolbar-group">
-                <button id="editNodeBtn">Edit</button>
-                <button id="deleteNodeBtn">Delete</button>
-            </div>
+        <div class="toolbar-group">
+          <button id="editNodeBtn">Edit</button>
+          <button id="deleteNodeBtn">Delete</button>
+        </div>
 
-            <div class="toolbar-group">
-                <button id="saveMindMapBtn">Save Mind Map</button>
-            </div>
-        </section>
+        <div class="toolbar-group">
+          <button id="saveMindMapBtn">Save Mind Map</button>
+        </div>
+      </section>
 
-        <section id="workspace">
-            <svg id="connections"></svg>
+      <section id="workspace">
+        <svg id="connections"></svg>
 
-            <div class="mind-node central-node" id="centralNode">
-                My Main Topic
-            </div>
-        </section>
+        <div class="mind-node central-node" id="centralNode">My Main Topic</div>
+      </section>
 
-        <p class="workspace-hint">
-            Select a topic to edit or add new branches
-        </p>
+      <p class="workspace-hint">Select a topic to edit or add new branches</p>
     </main>
-
-    <script src="/scripts/auth.js" defer></script>
-    <script src="MM.js" defer></script>
-</body>
+  </body>
 </html>

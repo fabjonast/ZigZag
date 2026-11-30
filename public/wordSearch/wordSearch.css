@@ -8,6 +8,13 @@ body{
     background-color: #dfe7ef;
 }
 
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+}
+
 .logo span{
     display: inline-block;
     font-size: 2rem;
@@ -32,6 +39,16 @@ body{
 
 .nav-links a.active{
     font-weight: bold;
+}
+
+#wordSearchTitle{
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 13px;
+    outline: none;
+    color: #25283d;
 }
 
 header {
