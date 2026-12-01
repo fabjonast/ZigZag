@@ -4,6 +4,9 @@ const mindMapsMsg = document.getElementById("mindMapMessage");
 const wordSearchList = document.getElementById("wordSearchList");
 const wordSearchMsg = document.getElementById("wordSearchMessage");
 
+const flashcardsList = document.getElementById("flashcardsList");
+const flashcardsMsg = document.getElementById("flashcardsMessage");
+
 async function loadMindMaps() {
   mindMapsMsg.textContent = "Loading...";
 
@@ -126,7 +129,63 @@ async function loadWordSearches() {
   }
 }
 
-async function loadFlashcards() {}
+async function loadFlashcards() {
+  flashcardsMsg.textContent = "Loading...";
+
+  try {
+    const response = await fetch("/api/flashcards");
+
+    if(response.status === 401){
+      window.location.href = "/login.html";
+      return;
+    }
+
+    if(!response.ok){
+      throw new Error(`Server responded with ${response.status}`);
+    }
+
+    const decks = await response.json();
+
+    if(decks.length === 0){
+      flashcardsMsg.textContent = "You don't have any flashcards yet.";
+      return;
+    }
+    flashcardsMsg.textContent = "";
+
+    decks.forEach(deck => {
+      const item = document.createElement("li");
+
+      const link = document.createElement("a");
+      link.classList.add("item-card");
+      link.href = `/flashcards/flashcards.html?id=${deck.id}`;
+
+      const title = document.createElement("span");
+      title.classList.add("item-title");
+      title.textContent = deck.title;
+
+      const date = document.createElement("span");
+      date.classList.add("item-date");
+      date.textContent = `${deck.card_count} cards ` + new Date(deck.updated_at).toLocaleString([], {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+
+      link.append(title, date);
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.classList.add("delete-btn");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.addEventListener("click", () => deleteFlashcards(deck.id, deck.title, item));
+
+      item.append(link, deleteBtn);
+      flashcardsList.appendChild(item);
+    });
+  } catch (error) {
+    console.error(error);
+    flashcardsMsg.textContent = "Could not load flashcards.";
+  }
+}
 
 async function deleteMindMap(id, title, item) {
   if (!confirm(`Delete "${title}"? This can't be undone.`)) return;
@@ -180,7 +239,32 @@ async function deleteWordSearch(id, title, item) {
   }
 }
 
-async function deleteFlashcards() {}
+async function deleteFlashcards(id, title, item) {
+  if(!confirm(`Delete "${title}"? This can't be undone.`)) return;
+
+  try {
+    const response = await fetch(`/api/flashcards/${id}`, { method: "DELETE" });
+
+    if(response.status === 401){
+      window.location.href = "/login.html";
+      return;
+    }
+
+    if(!response.ok){
+      throw new Error(`Server responded with ${response.status}`);
+    }
+
+    item.remove();
+
+    if(flashcardsList.children.length === 0){
+      flashcardsMsg.textContent = "You don't have any flashcards yet.";
+    }
+  } catch (error) {
+    console.error(error);
+    alert("Could not delete flashcards.");
+  }
+}
 
 loadMindMaps();
 loadWordSearches();
+loadFlashcards();

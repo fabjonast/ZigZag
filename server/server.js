@@ -26,10 +26,12 @@ app.use("/api/mindmaps", require("./routes/MMRoutes"));
 
 app.use("/api/wordsearch", require("./routes/wordSearchRoutes"));
 
+app.use("/api/flashcards", require("./routes/flashcardsRoutes"));
+
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "../public/homepage.html"));
 });
 
 app.listen(PORT, () => {
     console.log(`ZigZag server running on http://localhost:${PORT}`);
-})
+});

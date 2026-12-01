@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Flashcards</title>
-    <link rel="stylesheet" href="flashcards.css" />
+    <link rel="stylesheet" href="flashcards.css"/>
     <script src="flashcards.js" defer></script>
   </head>
 
-  <body>
+  <body data-require-login>
     <div class="navbar">
       <div class="logo">
         <span>Z</span>
@@ -34,5 +34,56 @@
     <header>
       <h1>Study Flashcards</h1>
     </header>
+
+    <section class="search-header">
+      <input type="text" id="flashcardTitle" placeholder="Untitled Flashcards">
+      <span class="save-status" id="saveStatus">Not saved</span>
+      <button id="saveFlashcardBtn" type="button">Save</button>
+    </section>
+
+    <main>
+      <div class="node-tab">
+        <button id="editTab" type="button" class="active">Edit</button>
+        <button id="studyTab" type="button">Study</button>
+      </div>
+
+      <section id="editView">
+        <div id="cardList"></div>
+        <button id="addCardBtn" type="button">+ Add flashcard</button>
+        <div id="editError" class="error"></div>
+      </section>
+
+      <section id="studyView" hidden>
+        <p id="studyEmpty" hidden>Add at least one flashcard to start studying.</p>
+
+        <div id="studyArea">
+          <div class="study-card-container">
+            <div id="flashcard" class="flip-card" tabindex="0" role="button" aria-label="Flip flashcard">
+              <div class="flip-inner">
+                <div class="flip-face flip-front">
+                  <span class="card-label">TERM</span>
+                  <div id="cardFront" class="card-content"></div>
+                  <span class="card-hint">Click to reveal answer</span>
+                </div>
+
+                <div class="flip-face flip-back">
+                  <span class="card-label">DEFINITION</span>
+                  <div id="cardBack" class="card-content"></div>
+                  <span class="card-hint">Click to see term</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="study-controls">
+            <button id="prevBtn" type="button">Previous</button>
+            <span id="progress"></span>
+            <button id="nextBtn" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/scripts/auth.js" defer></script>
   </body>
 </html>
