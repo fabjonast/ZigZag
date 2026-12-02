@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZigZagMindMap</title>
+    <title>ZigZag MindMap</title>
     <link rel="stylesheet" href="MM.css" />
     <script src="/scripts/auth.js" defer></script>
     <script src="MM.js" defer></script>
@@ -11,14 +11,14 @@
 
   <body>
     <nav class="navbar">
-      <div class="logo">
+      <a href="../dashboard.html" class="logo">
         <span>Z</span>
         <span>I</span>
         <span>G</span>
         <span>Z</span>
         <span>A</span>
         <span>G</span>
-      </div>
+      </a>
 
       <div class="nav-links">
         <a href="/dashboard.html">Dashboard</a>
@@ -48,27 +48,29 @@
         <span class="save-status" id="saveStatus"> Not saved </span>
       </section>
 
-      <section class="toolbar">
-        <div class="toolbar-group">
-          <button id="addBranchBtn">+ Add Branch</button>
-          <button id="addSubtopicBtn">+ Add Subtopic</button>
-        </div>
+      <div class="workspace-wrap">
+        <section class="floating-toolbar">
+          <div class="toolbar-group">
+            <button id="addBranchBtn">Add Branch +</button>
+            <button id="addSubtopicBtn">Add Subtopic ↳</button>
+          </div>
 
-        <div class="toolbar-group">
-          <button id="editNodeBtn">Edit</button>
-          <button id="deleteNodeBtn">Delete</button>
-        </div>
+          <div class="toolbar-group">
+            <button id="editNodeBtn">Edit ✎</button>
+            <button id="deleteNodeBtn">Delete 🗑️</button>
+          </div>
 
-        <div class="toolbar-group">
-          <button id="saveMindMapBtn">Save Mind Map</button>
-        </div>
-      </section>
+          <div class="toolbar-group">
+            <button id="saveMindMapBtn">Save Mind Map</button>
+          </div>
+        </section>
 
-      <section id="workspace">
-        <svg id="connections"></svg>
+        <section id="workspace">
+          <svg id="connections"></svg>
 
-        <div class="mind-node central-node" id="centralNode">My Main Topic</div>
-      </section>
+          <div class="mind-node central-node" id="centralNode">My Main Topic</div>
+        </section>
+      </div>
 
       <p class="workspace-hint">Select a topic to edit or add new branches</p>
     </main>

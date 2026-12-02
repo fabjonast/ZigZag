@@ -8,24 +8,56 @@
 </head>
 
 <body class="homepage">
-    <div class="logo">
-        <span>Z</span>
-        <span>I</span>
-        <span>G</span>
-        <span>Z</span>
-        <span>A</span>
-        <span>G</span>
-    </div>
+    <header class="site-header">
+        <div class="logo">
+            <span>Z</span>
+            <span>I</span>
+            <span>G</span>
+            <span>Z</span>
+            <span>A</span>
+            <span>G</span>
+        </div>
 
-    <a href="register.html">Register</a>
-    <a href="login.html">Login</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="../mindMap/MM.html">Mind Map</a>
-    <a href="../wordSearch/wordSearch.html">Word Search</a>
-    <a href="../flashcards/flashcards.html">Flashcards</a>
+        <nav class="auth-links">
+            <a href="register.html" class="btn btn-solid">Register</a>
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="dashboard.html" class="link-plain">Dashboard</a>
+        </nav>
+    </header>
 
-    <h5>Study tools</h5>
+    <section class="hero">
+        <p class="tagline">
+            The place where you can turn studying into a fun activity. Make flashcards, map out your
+            ideas, and turn your vocabulary into puzzles, so studying feels less like a chore 
+            and more like a game.
+        </p>
+    </section>
 
-    
+    <section class="tools">
+        <h2>Study tools</h2>
+
+        <div class="tool-grid">
+            <a href="../mindMap/MM.html" class="tool-card tool-mind">
+                <span class="tool-icon">🧠</span>
+                <h3>Mind Map</h3>
+                <p>Connect your ideas.</p>
+                <span class="tool-go">Start mapping -></span>
+            </a>
+
+            <a href="../wordSearch/wordSearch.html">
+                <span class="tool-icon">🔎</span>
+                <h3>Word Search</h3>
+                <p>Turn your key terms into a puzzle and learn them by hunting.</p>
+                <span class="tool-go">Start searching -></span>
+            </a>
+
+            <a href="../flashcards/flashcards.html">
+                <span class="tool-icon">🂠</span>
+                <h3>Flashcards</h3>
+                <p>Build your own decks and flip through them to test how much you know.</p>
+                <span class="tool-go">Start studying -></span>
+            </a>
+        </div>
+    </section>
 </body>
 </html>

@@ -1,28 +1,57 @@
+*{
+    box-sizing: border-box;
+}
+
 body{
-    color: #154d1d;
-    margin: 0px;
-    background: #d5dbc9a8;
+    color: #123d1a;
+    margin: 0;
+    min-height: 100vh;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background:
+        radial-gradient(circle at 8% 12%, rgba(255, 201, 74, 0.35) 0, transparent 28%),
+        radial-gradient(circle at 92% 20%, rgba(79, 182, 217, 0.28) 0, transparent 30%),
+        radial-gradient(circle at 80% 90%, rgba(155, 126, 222, 0.22) 0, transparent 32%),
+        radial-gradient(circle at 15% 85%, rgba(183, 217, 74, 0.4) 0, transparent 30%),
+        linear-gradient(160deg, #e9f5d6 0%, #d6efc9 50%, #c8e9d6 100%);
+    background-attachment: fixed;
 }
 
 h1{
-    margin: 35px 40px 25px;
-    font-size: 32px;
+    margin: 30px 40px 18px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: inline-block;
 }
 
 .navbar{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 35px;
+    margin: 14px 20px 0;
+    padding: 10px 28px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(47, 122, 58, 0.12);
+}
+
+.logo{
+    text-decoration: none;
+    display: inline-flex;
 }
 
 .logo span{
     display: inline-block;
-    font-size: 2rem;
-    font-weight: bold;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
     font-style: italic;
-    color: #154d1d;
+    color: #2f7a3a;
+    transition: transform 0.25s;
 }
 
 .logo span:nth-child(even){
@@ -31,49 +60,143 @@ h1{
 
 .nav-links{
     display: flex;
-    gap: 30px;
+    gap: 8px;
 }
 
 .nav-links a{
     text-decoration: none;
-    font-size: 25px;
-    color: #154d1d;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 21px;
+    font-weight: 500;
+    color: #123d1a;
+    padding: 6px 18px;
+    border-radius: 999px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.nav-links a:hover{
+    background: rgba(183, 217, 74, 0.5);
+    transform: translateY(-2px);
 }
 
 .nav-links a.active{
-    font-weight: bold;
-}
-
-#flashcardTitle{
-    font-size: 18px;
-    font-weight: bold;
-    box-sizing: border-box;
-    padding: 10px 16px;
-    border-radius: 13px;
-    color: #082e0e;
+    font-weight: 700;
+    color: #fff;
+    background: #123d1a;
+    box-shadow: 0 4px 12px rgba(47, 122, 58, 0.35);
 }
 
 .user-section{
     font-size: 15px;
 }
 
+.search-header{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 40px;
+}
+
+#flashcardTitle{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: 3px solid transparent;
+    border-radius: 16px;
+    color: #123d1a;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.save-status{
+    font-size: 13px;
+    font-weight: 700;
+    color: #b3342a;
+}
+
+.node-tab{
+    display: inline-flex;
+    gap: 6px;
+    margin: 18px 40px 10px;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+button{
+    cursor: pointer;
+    border: none;
+    border-radius: 20px;
+    padding: 14px 19px;
+    font-size: 16px;
+    background-color: #edcfa2;
+    color: #0b7a1c;
+    transition: 0.2s;
+}
+
+button:hover{
+    background: linear-gradient(135deg, #0e97c1, #055b8d);
+    transform: translateY(-2px);
+}
+
+.node-tab button{
+    background: transparent;
+    box-shadow: none;
+    color: #023b0d;
+    padding: 8px 22px;
+}
+
+.node-tab button.active{
+    background: #59c24b;
+}
+
+#saveFlashcardBtn{
+    background: #123d1a;
+    color: #fff;
+}
+
+#logoutBtn{
+    font-size: 14px;
+    padding: 8px 18px;
+    color: #fff;
+    background: #123d1a;
+}
+
+#addCardBtn{
+    display: block;
+    margin: 25px auto 0;
+    padding: 14px 30px;
+    font-size: 18px;
+    background: #123d1a;
+    color: #fff;
+}
+
 #cardList{
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    align-items: center;
+    gap: 26px;
     width: 100%;
-    margin: 25px auto;
+    margin: 28px auto 40px;
 }
 
 .card-row{
+    position: relative;
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 40px;
+    grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr) 44px;
     align-items: center;
-    gap: 15px;
-    width: 90%;
-    max-width: 850px;
-    box-sizing: border-box;
-    padding: 20px;
+    gap: 20px;
+    width: 92%;
+    max-width: 1050px;
+    padding: 28px 28px 28px 34px;
+    background: #fffdf6;
+    border-radius: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 26px rgba(30, 80, 40, 0.14), 0 2px 4px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
 }
 
 .card-number{
@@ -84,16 +207,15 @@ h1{
 
 .card-row textarea{
     width: 100%;
-    min-height: 100px;
-    box-sizing: border-box;
+    min-height: 150px;
     resize: vertical;
-    padding: 14px;
-    border: 1px solid #d5ded5;
-    border-radius: 7px;
-    background: #ecf5ec;
-    color: #154d1d;
+    padding: 18px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    background: #eef7e6;
+    color: #123d1a;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.5;
 }
 
@@ -113,37 +235,10 @@ h1{
     font-size: 20px;
 }
 
-#addCardBtn{
-    margin-left: 40px;
-    padding: 12px 20px;
-    font-size: 15px;
-}
-
 #studyArea{
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-button{
-    cursor: pointer;
-    border: none;
-    border-radius: 7px;
-    padding: 10px 16px;
-    font-size: 13px;
-    background-color: #237622d4;
-    color: #0d3b14;
-    transition: 0.2s;
-}
-
-button:hover{
-    opacity: 0.70;
-}
-
-.save-status{
-    font-size: 15px;
-    color: #1ba116;
-    padding: 10px;
 }
 
 .study-card-container{
@@ -151,13 +246,13 @@ button:hover{
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 50px 30px;
-    perspective: 1200px;
+    padding: 40px 30px 20px;
+    perspective: 1400px;
 }
 
 .flip-card{
     width: 100%;
-    max-width: 620px;
+    max-width: 640px;
     height: 420px;
     cursor: pointer;
     outline: none;
@@ -218,9 +313,10 @@ button:hover{
 }
 
 .card-content{
-    font-size: clamp(22px, 3vw, 32px);
+    position: relative;
+    font-size: clamp(24px, 3vw, 32px);
     font-weight: 600;
-    line-height: 1.45;
+    line-height: 1.4;
     max-width: 100%;
     white-space: pre-wrap;
 }
@@ -237,20 +333,20 @@ button:hover{
 }
 
 .flip-card:focus-visible{
-    outline: 3px solid #22c43a;
-    outline-offset: 6px;
+    outline: 4px solid #22c43a;
+    outline-offset: 8px;
 }
 
 .study-controls{
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    margin: 10px 0 20px;
+    gap: 16px;
+    margin: 18px 0 40px;
 }
 
 @media(max-width: 700px){
-    #cradList{
+    #cardList{
         margin: 20px 15px;
     }
 
@@ -268,7 +364,7 @@ button:hover{
     }
 
     #addCardBtn{
-        margin-left: 15px;
+        margin: 20px auto 0;
     }
 
     h1{

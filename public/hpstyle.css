@@ -1,18 +1,229 @@
-.homepage{
-    text-align: start;
-    background-color: ivory;
+*{
+    box-sizing: border-box;
 }
 
-.homepage a{
+body.homepage{
+    margin: 0;
+    min-height: 100vh;
+    color: #123d1a;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.site-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+}
+
+.logo{
+    display: inline-flex;
     text-decoration: none;
 }
 
 .logo span{
     display: inline-block;
-    font-size: 2rem;
-    font-weight: bold;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    font-style: italic;
+    color: rgb(135, 48, 48);
 }
 
 .logo span:nth-child(even){
     transform: translateY(-10px);
+}
+
+.auth-links{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.link-plain{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #123d1a;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background 0.2s;
+}
+
+.link-plain:hover{
+    background: rgba(183, 217, 74, 0.5);
+}
+
+.btn{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 999px;
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+.btn:hover{
+    transform: translateY(-3px);
+    filter: brightness(1.06);
+}
+
+.btn:active{
+    transform: translateY(2px);
+}
+
+.btn-outline{
+    color: brown;
+    background: rgba(255, 255, 255, 0.7);
+    border: 3px solid brown;
+}
+
+.btn-solid{
+    color: #fff;
+    background: linear-gradient(135deg, var(--green), var(--green-deep));
+    border: 3px solid transparent;
+    box-shadow: 0 4px 0 rgba(20, 80, 30, 0.45), 0 8px 14px rgba(47, 122, 58, 0.25);
+}
+
+.hero{
+    text-align: center;
+    max-width: 760px;
+    margin: 40px auto 20px;
+    padding: 0 24px;
+}
+
+.hero h1{
+    margin: 0 0 18px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 700;
+    line-height: 1.1;
+    background: #123d1a;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tagline{
+    margin: 0 auto;
+    max-width: 620px;
+    font-size: 19px;
+    line-height: 1.65;
+    color: #123d1a;
+}
+
+.tools{
+    max-width: 1050px;
+    margin: 50px auto 70px;
+    padding: 0 24px;
+    text-align: center;
+}
+
+.tools h2{
+    display: inline-block;
+    margin: 0 0 32px;
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.tool-grid{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.tool-card{
+    --accent: var(--green);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 34px 26px 28px;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fffdf6;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    box-shadow: 0 10px 26px rgba(30, 80, 40, 0.14);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tool-flash{ --accent: var(--sun); }
+.tool-mind{ --accent: var(--sky); }
+.tool-word{ --accent: var(--coral); }
+
+.tool-icon{
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 16px;
+    font-size: 36px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 30%, white);
+    transition: transform 0.25s;
+}
+
+.tool-card:hover .tool-icon{
+    transform: scale(1.12) rotate(-8deg);
+}
+
+.tool-card h3{
+    margin: 0 0 8px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.tool-card p{
+    margin: 0 0 20px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+}
+
+.tool-go{
+    margin-top: auto;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 35%, white);
+}
+
+@media(max-width: 800px){
+    .site-header{
+        padding: 14px 18px;
+    }
+
+    .logo span{
+        font-size: 2.4rem;
+    }
+
+    .link-plain{
+        display: none;
+    }
+
+    .btn{
+        font-size: 16px;
+        padding: 8px 16px;
+    }
+
+    .tool-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion: reduce){
+    .tool-card,
+    .tool-icon,
+    .btn,
+    .logo span{
+        transition: none;
+    }
 }

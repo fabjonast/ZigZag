@@ -9,19 +9,9 @@ body{
     line-height: 3;
 }
 
-.logo span{
-    display: inline-block;
-    font-size: 2rem;
-    font-weight: bold;
-}
-
-.logo span:nth-child(even){
-    transform: translateY(-10px);
-}
-
 h1{
     text-align: center;
-    color: darkblue;
+    color: navy;
     margin-bottom: 30px;
     margin-top: -20px;
 }
@@ -44,11 +34,11 @@ button[type="submit"]{
     color: rgb(146, 202, 230);
     background-color: rgba(4, 28, 102, 0.862);
     border-radius: 12px;
-    padding: 7px 10px;
+    padding: 10px 14px;
     border: 1px solid rgb(9, 82, 145);
     line-height: 1;
     font-weight: 550;
-    font-size: 15px;
+    font-size: 18px;
 }
 
 input[type="text"], input[type="password"], input[type="email"]{

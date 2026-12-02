@@ -5,6 +5,8 @@ const addBranchBtn = document.getElementById("addBranchBtn");
 const addSubtopicBtn = document.getElementById("addSubtopicBtn");
 const editNodeBtn = document.getElementById("editNodeBtn");
 const deletenodeBtn = document.getElementById("deleteNodeBtn");
+const toolbar = document.querySelector('.floating-toolbar');
+const wrap = document.querySelector('.workspace-wrap');
 
 const nodes = new Map();
 
@@ -573,6 +575,83 @@ function newMap(){
 
     window.location.assign(window.location.pathname);
 }
+
+const grip = document.createElement('span');
+grip.className = 'toolbar-grip';
+grip.textContent = "⠇⠇";
+grip.title = 'Drag to move';
+toolbar.prepend(grip);
+
+function placeToolbar(x, y){
+    x = Math.min(Math.max(0, x), wrap.clientWidth - toolbar.offsetWidth);
+    y = Math.min(Math.max(0, y), wrap.clientHeight - toolbar.offsetHeight);
+    toolbar.style.transform = 'none';
+    toolbar.style.left = x + 'px';
+    toolbar.style.top = y + 'px';
+}
+
+grip.addEventListener('pointerdown', e => {
+    const w = wrap.getBoundingClientRect();
+    const r = toolbar.getBoundingClientRect();
+    const dx = e.clientX - r.left;
+    const dy = e.clientY - r.top;
+    placeToolbar(r.left - w.left, r.top - w.top);
+    grip.setPointerCapture(e.pointerId);
+
+    const move = ev => {
+        const wr = wrap.getBoundingClientRect();
+        placeToolbar(ev.clientX - dx - wr.left, ev.clientY - dy - wr.top);
+    };
+    const up = () => {
+        grip.removeEventListener('pointermove', move);
+        grip.removeEventListener('pointerup', up);
+        try {
+            localStorage.setItem('toolbarPos', JSON.stringify({
+                x: parseFloat(toolbar.style.left),
+                y: parseFloat(toolbar.style.top)
+            }));
+        } catch {}
+    };
+    grip.addEventListener('pointermove', move);
+    grip.addEventListener('pointerup', up);
+});
+
+try {
+    const saved = JSON.parse(localStorage.getItem('toolbarPosInWorkspace'));
+    if(saved) placeToolbar(saved.x, saved.y);
+} catch {}
+
+const toggle = document.createElement('button');
+toggle.className = 'toolbar-toggle';
+toggle.type = 'button';
+grip.after(toggle);
+
+function setCollapsed(collapsed){
+    toolbar.classList.toggle('collapsed', collapsed);
+    toggle.textContent = collapsed ? '+' : '-';
+    toggle.title = collapsed ? 'Expand toolbar' : 'Collapse toolbar';
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+
+    if(toolbar.style.transform === 'none'){
+        placeToolbar(parseFloat(toolbar.style.left), parseFloat(toolbar.style.top));
+    }
+
+    try {
+        localStorage.setItem('toolbarCollapsed', collapsed ? '1' : '0');
+    } catch{}
+}
+
+toggle.addEventListener('click', () => {
+    setCollapsed(!toolbar.classList.contains('collapsed'));
+});
+
+try {
+    setCollapsed(localStorage.getItem('toolbarCollapsed') === '1');
+} catch {
+    setCollapsed(false);
+}
+
+toolbar.addEventListener('pointerdown', e => e.stopPropagation());
 
 loadMapFromUrl();
 checkLogin();

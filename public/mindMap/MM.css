@@ -1,31 +1,42 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: rgba(231, 193, 146, 0.373);
-    color: #25283d;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: #f6f3ec;
+    color: #673a0e;
 }
 
 .navbar{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 40px;
+    margin: 14px 20px 0;
+    padding: 10px 28px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(47, 122, 58, 0.12);
+}
+
+.logo{
+    text-decoration: none;
+    display: inline-flex;
 }
 
 .logo span{
     display: inline-block;
-    font-size: 2rem;
+    font-size: 3rem;
     font-weight: bold;
     font-style: italic;
+    text-shadow: 0 3px 8px rgba(8, 117, 138, 0.15);
 }
 
 .logo span:nth-child(even){
     transform: translateY(-10px);
+}
+
+.logo:hover span{
+    text-shadow: 0 4px 15px rgba(215, 131, 170, 0.4);
 }
 
 .nav-links{
@@ -35,8 +46,8 @@ body{
 
 .nav-links a{
     text-decoration: none;
-    font-size: 20px;
-    color: #272a42;
+    font-size: 25px;
+    color: #673a0e;
 }
 
 .nav-links a.active{
@@ -64,18 +75,18 @@ body{
 }
 
 .page-header p{
-    color: #525d7f;
-    font-size: 16px;
+    color: #6c3e0c;
+    font-size: 20px;
 }
 
 button{
     cursor: pointer;
     border: none;
-    border-radius: 7px;
-    padding: 10px 16px;
+    border-radius: 20px;
+    padding: 14px 19px;
     font-size: 13px;
     background-color: #edcfa2;
-    color: #343952;
+    color: #7a460b;
     transition: 0.2s;
 }
 
@@ -84,7 +95,7 @@ button:hover{
 }
 
 .new-map-btn, #saveMindMapBtn{
-    background-color: #343952;
+    background-color: #3e2103;
     color: #edeefa;
 }
 
@@ -101,36 +112,99 @@ button:hover{
     border: none;
     border-radius: 13px;
     outline: none;
-    color: #25283d;
+    color: #4b280a;
 }
 
 .save-status{
     font-size: 15px;
-    color: #25283d;
+    color: #412304;
     padding: 10px;
 }
 
-.toolbar{
+.workspace-wrap{
+    position: relative;
+}
+
+.floating-toolbar{
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
-    justify-content: center;
-    gap: 15px;
-    background-color: rgb(244, 225, 199);
-    padding: 16px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    align-items: center;
+    gap: 12px;
+    padding: 6px 10px 6px 4px;
+    background: rgb(236, 217, 177);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    user-select: none;
+}
+
+.floating-toolbar.collapsed .toolbar-group{
+    display: none;
+}
+
+.floating-toolbar.collapsed{
+    padding-right: 4px;
+    gap: 4px;
+}
+
+.toolbar-toggle{
+    font-weight: bold;
+    width: 28px;
+}
+
+.toolbar-grip{
+    cursor: grab;
+    padding: 6px 8px;
+    color: #999;
+    touch-action: none;
+}
+
+.toolbar-grip:active{
+    cursor: grabbing;
 }
 
 .toolbar-group{
     display: flex;
-    gap: 8px;
+    gap: 4px;
+    padding-right: 12px;
+    border-right: 1px solid #e5e5e5;
+}
+
+.toolbar-group:last-child{
+    border-right: 0;
+    padding-right: 0;
+}
+
+.floating-toolbar button{
+    border: 0;
+    background: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    white-space: nonwrap;
+}
+
+.floating-toolbar button:hover{
+    background: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+.floating-toolbar button:disabled{
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 #workspace{
     position: relative;
     width: 100%;
-    height: 570px;
+    height: 670px;
     background-color: white;
+    background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
     border: 1px solid #e2e4ed;
     border-radius: 12px;
     overflow: hidden;
@@ -167,28 +241,28 @@ button:hover{
 }
 
 .central-node{
-    background-color: #25283d;
+    background-color: #3e2103;
     color: white;
     top: 50%;
     left: 50%;
 }
 
 .mind-node:not(.central-node){
-    background-color: #e9e7ff;
-    color: #34305f;
-    border: 2px solid #c7c1ff;
+    background-color: #faedc8;
+    color: #400d0d;
+    border: 2px solid #cbb656d9;
 }
 
 .mind-node.selected{
-    outline: 3px solid #9288ed;
+    outline: 3px solid #e4c560;
     outline-offset: 4px;
 }
 
 .workspace-hint{
     text-align: center;
     margin-top: 12px;
-    font-size: 12px;
-    color: #9296a5;
+    font-size: 14px;
+    color: #9a6733;
 }
 
 @media (max-width: 768px){
