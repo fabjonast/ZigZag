@@ -33,7 +33,7 @@ Some of the priority features include:
 ## Future Implementations  
 1. Notes -> Games: matching games
 
-## Status
-Front-end in progress.  
-Word Search developing.  
-Mind Mapping developing.
+## Status 
+Word Search developed.  
+Mind Mapping developed.  
+Flashcards developed.
