@@ -49,19 +49,48 @@ input[type="text"], input[type="password"], input[type="email"]{
     padding-left: 30px;
 }
 
-.form-box{
-    border: 1px solid transparent;
+.form-box {
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 20px;
     padding: 70px;
     width: 300px;
     margin: 0 auto;
-    background-color: rgb(245, 245, 245);
+
     position: absolute;
     z-index: 10;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.55) 0%,
+        rgba(255, 255, 255, 0.18) 45%,
+        rgba(255, 255, 255, 0.10) 100%
+    );
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+
+    box-shadow:
+        0 10px 30px rgba(80, 90, 140, 0.20),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.25);
+}
+
+.form-box::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 50% 0;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+    border-radius: 20px 20px 0 0;
+    pointer-events: none;
+}
+
+.form-box > * {
+    position: relative;
+    z-index: 1;
 }
 
 .input-wrapper{
