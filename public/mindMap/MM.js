@@ -51,6 +51,56 @@ centralNode.addEventListener("click", () => {
     selectNode("central");
 });
 
+function askInput(title, placeholder = "", okLabel = "Add", initialValue = ""){
+    return new Promise((resolve) => {
+        const backdrop = document.createElement("div");
+        backdrop.className = "pm-backdrop";
+        backdrop.innerHTML = `
+            <form class="pm-modal">
+                <h3></h3>
+                <input type="text" maxlength="100"/>
+                <div class="pm-actions">
+                    <button type="submit" class="pm-ok"></button>
+                    <button type="button" class="pm-cancel">Cancel</button>
+                </div>
+            </form>`;
+
+        const form = backdrop.querySelector("form");
+        const input = backdrop.querySelector("input");
+
+        backdrop.querySelector("h3").textContent = title;
+        backdrop.querySelector(".pm-ok").textContent = okLabel;
+        input.placeholder = placeholder;
+        input.value = initialValue;
+
+        const onKey = (e) => {
+            if(e.key === "Escape") close(null);
+        };
+
+        function close(result){
+            document.removeEventListener("keydown", onKey);
+            backdrop.remove();
+            resolve(result);
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const value = input.value.trim();
+            if(value) close(value);
+        });
+
+        backdrop.querySelector(".pm-cancel").addEventListener("click", () => close(null));
+        backdrop.addEventListener("pointerdown", (e) => {
+            if(e.target === backdrop) close(null);
+        });
+        document.addEventListener("keydown", onKey);
+
+        document.body.appendChild(backdrop);
+        input.focus();
+        input.select();
+    });
+}
+
 function getNodeCenter(element){
     const nodeRect = element.getBoundingClientRect();
     const workspaceRect = workspace.getBoundingClientRect();
@@ -171,10 +221,10 @@ function createNode(content, parentId, x, y){
     selectNode(id);
 }
 
-function addBranch() {
+async function addBranch() {
     if(!requireLoginFor("create a mind map")) return;
 
-    const topic = prompt("Enter your new branch:");
+    const topic = await askInput("Add a Branch", "Type your branch name here...", "Add Branch");
 
     if (!topic || !topic.trim()) {
         return;
@@ -196,7 +246,7 @@ function addBranch() {
     createNode(topic.trim(), "central", x, y);
 }
 
-function addSubtopic(){
+async function addSubtopic(){
     if(!requireLoginFor("create a mind map")) return;
 
     if(!selectedNodeId){
@@ -204,7 +254,7 @@ function addSubtopic(){
         return;
     }
 
-    const topic = prompt("Enter your new subtopic:");
+    const topic = await askInput("Add a Subtopic", "Type your subtopic name here...", "Add Subtopic");
 
     if(!topic || !topic.trim()){
         return;
@@ -251,7 +301,7 @@ function drawConnections(){
     });
 }
 
-function editNode(){
+async function editNode(){
     if(!requireLoginFor("create a mind map")) return;
 
     if(!selectedNodeId){
@@ -260,13 +310,15 @@ function editNode(){
 
     const node = nodes.get(selectedNodeId);
 
-    const newContent = prompt(
-        "Edit topic:",
+    const newContent = await askInput(
+        "Edit Topic",
+        "Type your topic here...",
+        "Save",
         node.element.textContent
     );
 
     if(newContent && newContent.trim()){
-        node.element.textContent = newContent.trim();
+        node.element.textContent = newContent;
         drawConnections();
     }
 }

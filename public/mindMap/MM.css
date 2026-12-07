@@ -257,6 +257,73 @@ button:hover{
     cursor: not-allowed;
 }
 
+.pm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.pm-modal {
+  background: #fff;
+  width: min(500px, 90vw);
+  box-sizing: border-box;
+  padding: 36px 40px;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.pm-modal h3 {
+  margin: 0 0 24px;
+  font-size: 32px;
+  font-weight: 800;
+  color: rgb(128, 83, 0);
+}
+
+.pm-modal input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  font-size: 18px;
+  font-family: inherit;
+  color: #222;
+  border: 3px solid #896c13;
+  border-radius: 14px;
+  outline: none;
+}
+
+.pm-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.pm-ok {
+  padding: 16px 36px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #d29b26, #c3a021);
+}
+
+.pm-cancel {
+  padding: 16px 20px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  color: rgb(160, 156, 43);
+}
+
 #workspace{
     position: relative;
     width: 100%;
