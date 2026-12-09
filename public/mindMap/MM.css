@@ -15,8 +15,9 @@ body{
     background: linear-gradient(
         135deg,
         rgba(255, 255, 255, 0.55) 0%,
-        rgba(255, 255, 255, 0.18)) 45%,
-        rgba(255, 201, 74, 0.10) 100%;
+        rgba(255, 255, 255, 0.18) 45%,
+        rgba(255, 201, 74, 0.10) 100% 
+    );
     backdrop-filter: blur(16px) saturate(160%);
     -webkit-backdrop-filter: blur(16px) saturate(160%);
     border: 1px solid rgba(255, 255, 255, 0.6);
@@ -244,7 +245,7 @@ button:hover{
     border-radius: 8px;
     cursor: pointer;
     font: inherit;
-    white-space: nonwrap;
+    white-space: nowrap;
 }
 
 .floating-toolbar button:hover{
@@ -349,8 +350,8 @@ button:hover{
 .mind-node{
     position: absolute;
     display: inline-block;
-    width: fit-content;
-    max-width: 200px;
+    width: max-content;
+    max-width: 220px;
     padding: 16px 24px;
     border-radius: 12px;
     text-align: center;
@@ -358,12 +359,14 @@ button:hover{
     font-weight: bold;
     cursor: pointer;
     user-select: none;
-    white-space: nowrap;
+    white-space: normal;
     z-index: 2;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
     transform: translate(-50%, -50%);
     cursor: grab;
     touch-action: none;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
 }
 
 .central-node{
@@ -407,7 +410,7 @@ button:hover{
         padding: 25px 15px;
     }
 
-    .toolbar{
+    .floating-toolbar{
         flex-wrap: wrap;
     }
 

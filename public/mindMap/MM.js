@@ -669,7 +669,7 @@ grip.addEventListener('pointerdown', e => {
 });
 
 try {
-    const saved = JSON.parse(localStorage.getItem('toolbarPosInWorkspace'));
+    const saved = JSON.parse(localStorage.getItem('toolbarPos'));
     if(saved) placeToolbar(saved.x, saved.y);
 } catch {}
 
