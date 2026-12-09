@@ -1,4 +1,4 @@
-import { extractWords } from "./wordExtractor.js";
+import { extractWords } from "./WordExtractor.js";
 import {
   createEmptyGrid,
   placeAllWords,
