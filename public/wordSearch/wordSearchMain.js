@@ -3,7 +3,7 @@ import {
   createEmptyGrid,
   placeAllWords,
   fillEmptyCells,
-} from "./wordSearch.js";
+} from "./WordSearch.js";
 
 let words = [];
 let grid = [];
